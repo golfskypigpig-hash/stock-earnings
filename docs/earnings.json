@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 06:27 UTC",
+  "updatedAt": "2026-12-23 06:38 UTC",
   "range": "2026-12-01 ถึง 2026-12-31",
   "checked": 120,
   "events": [
@@ -14,7 +14,14 @@
       "fcfM": 10.8,
       "cashB": 0.01,
       "debtB": 0.03,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.01,
+      "pctFromHigh": -98.1,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "ABLT",
@@ -27,7 +34,14 @@
       "fcfM": -2.0,
       "cashB": 0.0,
       "debtB": 0.03,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 71.08,
+      "high52w": 71.08,
+      "pctFromHigh": 0.0,
+      "zoneLow": 71.08,
+      "zoneHigh": 71.08,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 63.97
     },
     {
       "symbol": "ADTX",
@@ -40,7 +54,14 @@
       "fcfM": -12.3,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": -147.34
+      "avgSurprisePct": -147.34,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -77.8,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "AIDG",
@@ -53,7 +74,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "AIMUF",
@@ -66,7 +94,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "ANEB",
@@ -79,7 +114,14 @@
       "fcfM": -3.8,
       "cashB": 0.01,
       "debtB": 0.0,
-      "avgSurprisePct": 45.43
+      "avgSurprisePct": 45.43,
+      "price": 0.15,
+      "high52w": 1.71,
+      "pctFromHigh": -91.1,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.26,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.0
     },
     {
       "symbol": "AOREF",
@@ -92,7 +134,14 @@
       "fcfM": -36.3,
       "cashB": 0.05,
       "debtB": 0.01,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1040.0,
+      "high52w": 1500.0,
+      "pctFromHigh": -30.7,
+      "zoneLow": 1000.0,
+      "zoneHigh": 1040.0,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 900.0
     },
     {
       "symbol": "AQUC",
@@ -105,7 +154,14 @@
       "fcfM": 0.7,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 12.1,
+      "high52w": 12.1,
+      "pctFromHigh": 0.0,
+      "zoneLow": 12.1,
+      "zoneHigh": 12.1,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 10.89
     },
     {
       "symbol": "AREC",
@@ -118,7 +174,14 @@
       "fcfM": -31.7,
       "cashB": 0.07,
       "debtB": 0.02,
-      "avgSurprisePct": 281.42
+      "avgSurprisePct": 281.42,
+      "price": 1.3,
+      "high52w": 4.8,
+      "pctFromHigh": -72.9,
+      "zoneLow": 0.84,
+      "zoneHigh": 1.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.76
     },
     {
       "symbol": "ARKR",
@@ -131,7 +194,14 @@
       "fcfM": -6.7,
       "cashB": 0.01,
       "debtB": 0.08,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 4.46,
+      "high52w": 9.5,
+      "pctFromHigh": -53.1,
+      "zoneLow": 4.12,
+      "zoneHigh": 4.35,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 3.71
     },
     {
       "symbol": "AURI",
@@ -144,7 +214,14 @@
       "fcfM": null,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -84.6,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "AVXL",
@@ -157,7 +234,14 @@
       "fcfM": -27.1,
       "cashB": 0.12,
       "debtB": 0.0,
-      "avgSurprisePct": 23.14
+      "avgSurprisePct": 23.14,
+      "price": 0.57,
+      "high52w": 5.36,
+      "pctFromHigh": -89.4,
+      "zoneLow": 0.56,
+      "zoneHigh": 0.69,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.5
     },
     {
       "symbol": "BACK",
@@ -170,7 +254,14 @@
       "fcfM": -0.6,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": -88.1
+      "avgSurprisePct": -88.1,
+      "price": 0.0,
+      "high52w": 0.2,
+      "pctFromHigh": -99.8,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "BNBX",
@@ -183,7 +274,14 @@
       "fcfM": -28.0,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": -112.93
+      "avgSurprisePct": -112.93,
+      "price": 0.02,
+      "high52w": 2.54,
+      "pctFromHigh": -99.2,
+      "zoneLow": 0.03,
+      "zoneHigh": 0.06,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.03
     },
     {
       "symbol": "BRTX",
@@ -196,7 +294,14 @@
       "fcfM": -9.7,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": 22.94
+      "avgSurprisePct": 22.94,
+      "price": 0.94,
+      "high52w": 25.6,
+      "pctFromHigh": -96.3,
+      "zoneLow": 0.92,
+      "zoneHigh": 1.04,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.83
     },
     {
       "symbol": "BSHI",
@@ -209,7 +314,14 @@
       "fcfM": null,
       "cashB": 0.01,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 14.3,
+      "high52w": 16.0,
+      "pctFromHigh": -10.6,
+      "zoneLow": 12.49,
+      "zoneHigh": 13.2,
+      "zoneSignal": "MID",
+      "stopRef": 11.24
     },
     {
       "symbol": "BXLC",
@@ -222,7 +334,14 @@
       "fcfM": 5.8,
       "cashB": 0.03,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 60.0,
+      "high52w": 65.0,
+      "pctFromHigh": -7.7,
+      "zoneLow": 60.0,
+      "zoneHigh": 60.0,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 54.0
     },
     {
       "symbol": "CBFC",
@@ -235,7 +354,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 80.0,
+      "high52w": 80.0,
+      "pctFromHigh": 0.0,
+      "zoneLow": 80.0,
+      "zoneHigh": 80.0,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 72.0
     },
     {
       "symbol": "CCTG",
@@ -248,7 +374,14 @@
       "fcfM": -3.0,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 12.5,
+      "high52w": 112.8,
+      "pctFromHigh": -88.9,
+      "zoneLow": 3.75,
+      "zoneHigh": 5.8,
+      "zoneSignal": "MID",
+      "stopRef": 3.38
     },
     {
       "symbol": "CPZ",
@@ -261,7 +394,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 12.73,
+      "high52w": 15.28,
+      "pctFromHigh": -16.7,
+      "zoneLow": 12.18,
+      "zoneHigh": 12.31,
+      "zoneSignal": "MID",
+      "stopRef": 10.96
     },
     {
       "symbol": "CTOR",
@@ -274,7 +414,14 @@
       "fcfM": -31.2,
       "cashB": 0.02,
       "debtB": 0.01,
-      "avgSurprisePct": -673.04
+      "avgSurprisePct": -673.04,
+      "price": 0.62,
+      "high52w": 1.29,
+      "pctFromHigh": -51.8,
+      "zoneLow": 0.49,
+      "zoneHigh": 0.51,
+      "zoneSignal": "MID",
+      "stopRef": 0.44
     },
     {
       "symbol": "CTXR",
@@ -287,7 +434,14 @@
       "fcfM": -36.8,
       "cashB": 0.02,
       "debtB": 0.01,
-      "avgSurprisePct": -105.95
+      "avgSurprisePct": -105.95,
+      "price": 0.55,
+      "high52w": 1.18,
+      "pctFromHigh": -53.7,
+      "zoneLow": 0.39,
+      "zoneHigh": 0.48,
+      "zoneSignal": "MID",
+      "stopRef": 0.35
     },
     {
       "symbol": "CURR",
@@ -300,7 +454,14 @@
       "fcfM": -54.8,
       "cashB": 0.08,
       "debtB": 0.03,
-      "avgSurprisePct": -74.29
+      "avgSurprisePct": -74.29,
+      "price": 0.54,
+      "high52w": 5.08,
+      "pctFromHigh": -89.4,
+      "zoneLow": 0.44,
+      "zoneHigh": 1.69,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.4
     },
     {
       "symbol": "CYAN",
@@ -313,7 +474,14 @@
       "fcfM": -0.1,
       "cashB": 0.0,
       "debtB": 0.01,
-      "avgSurprisePct": -198.04
+      "avgSurprisePct": -198.04,
+      "price": 0.6,
+      "high52w": 0.78,
+      "pctFromHigh": -23.1,
+      "zoneLow": 0.36,
+      "zoneHigh": 0.5,
+      "zoneSignal": "MID",
+      "stopRef": 0.32
     },
     {
       "symbol": "DAVA",
@@ -326,7 +494,14 @@
       "fcfM": 30.9,
       "cashB": 0.05,
       "debtB": 0.24,
-      "avgSurprisePct": -22.48
+      "avgSurprisePct": -22.48,
+      "price": 1.19,
+      "high52w": 7.09,
+      "pctFromHigh": -83.2,
+      "zoneLow": 1.08,
+      "zoneHigh": 1.3,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.97
     },
     {
       "symbol": "DMNIF",
@@ -339,7 +514,14 @@
       "fcfM": -12.0,
       "cashB": 0.0,
       "debtB": 0.01,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.06,
+      "high52w": 0.06,
+      "pctFromHigh": 0.0,
+      "zoneLow": 0.06,
+      "zoneHigh": 0.06,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.05
     },
     {
       "symbol": "DPG",
@@ -352,7 +534,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 13.4,
+      "high52w": 15.15,
+      "pctFromHigh": -11.6,
+      "zoneLow": 12.73,
+      "zoneHigh": 13.11,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 11.46
     },
     {
       "symbol": "DREM",
@@ -365,7 +554,14 @@
       "fcfM": 2.0,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.02,
+      "high52w": 0.03,
+      "pctFromHigh": -45.0,
+      "zoneLow": 0.02,
+      "zoneHigh": 0.02,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.02
     },
     {
       "symbol": "DRVN",
@@ -378,7 +574,14 @@
       "fcfM": 267.6,
       "cashB": 0.18,
       "debtB": 2.22,
-      "avgSurprisePct": 17.12
+      "avgSurprisePct": 17.12,
+      "price": 11.54,
+      "high52w": 17.3,
+      "pctFromHigh": -33.3,
+      "zoneLow": 10.43,
+      "zoneHigh": 10.71,
+      "zoneSignal": "MID",
+      "stopRef": 9.39
     },
     {
       "symbol": "DTF",
@@ -391,7 +594,14 @@
       "fcfM": null,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 11.44,
+      "high52w": 11.66,
+      "pctFromHigh": -1.9,
+      "zoneLow": 11.17,
+      "zoneHigh": 11.3,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 10.05
     },
     {
       "symbol": "DTGI",
@@ -404,7 +614,14 @@
       "fcfM": -5.3,
       "cashB": 0.0,
       "debtB": 0.06,
-      "avgSurprisePct": -79.74
+      "avgSurprisePct": -79.74,
+      "price": 0.0,
+      "high52w": 0.02,
+      "pctFromHigh": -78.0,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "EBF",
@@ -417,7 +634,14 @@
       "fcfM": 48.1,
       "cashB": 0.06,
       "debtB": 0.0,
-      "avgSurprisePct": -4.83
+      "avgSurprisePct": -4.83,
+      "price": 18.47,
+      "high52w": 23.09,
+      "pctFromHigh": -20.0,
+      "zoneLow": 18.22,
+      "zoneHigh": 19.21,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 16.4
     },
     {
       "symbol": "FEED",
@@ -430,7 +654,14 @@
       "fcfM": -5.8,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": 41.18
+      "avgSurprisePct": 41.18,
+      "price": 0.24,
+      "high52w": 73.08,
+      "pctFromHigh": -99.7,
+      "zoneLow": 0.19,
+      "zoneHigh": 0.22,
+      "zoneSignal": "MID",
+      "stopRef": 0.17
     },
     {
       "symbol": "FGNV",
@@ -443,7 +674,14 @@
       "fcfM": -0.8,
       "cashB": null,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.02,
+      "pctFromHigh": -95.1,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "GBCS",
@@ -456,7 +694,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "GRST",
@@ -469,7 +714,14 @@
       "fcfM": 4.3,
       "cashB": 0.0,
       "debtB": 0.03,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -85.7,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "GWH",
@@ -482,7 +734,14 @@
       "fcfM": -33.6,
       "cashB": 0.01,
       "debtB": 0.02,
-      "avgSurprisePct": -29.03
+      "avgSurprisePct": -29.03,
+      "price": 0.0,
+      "high52w": 1.0,
+      "pctFromHigh": -99.9,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "GWOX",
@@ -495,7 +754,14 @@
       "fcfM": 3.2,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 395.0,
+      "high52w": 425.0,
+      "pctFromHigh": -7.1,
+      "zoneLow": 357.0,
+      "zoneHigh": 360.0,
+      "zoneSignal": "MID",
+      "stopRef": 321.3
     },
     {
       "symbol": "HGTXU",
@@ -508,7 +774,14 @@
       "fcfM": null,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": -2.91
+      "avgSurprisePct": -2.91,
+      "price": 0.06,
+      "high52w": 0.33,
+      "pctFromHigh": -81.8,
+      "zoneLow": 0.03,
+      "zoneHigh": 0.05,
+      "zoneSignal": "MID",
+      "stopRef": 0.03
     },
     {
       "symbol": "HLSQ",
@@ -521,7 +794,14 @@
       "fcfM": -4.0,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": -2.45
+      "avgSurprisePct": -2.45,
+      "price": 0.01,
+      "high52w": 85.0,
+      "pctFromHigh": -100.0,
+      "zoneLow": 0.01,
+      "zoneHigh": 0.02,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.01
     },
     {
       "symbol": "HTD",
@@ -534,20 +814,34 @@
       "fcfM": 40.3,
       "cashB": null,
       "debtB": 0.43,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 21.73,
+      "high52w": 26.35,
+      "pctFromHigh": -17.5,
+      "zoneLow": 21.42,
+      "zoneHigh": 22.1,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 19.28
     },
     {
       "symbol": "INTE",
-      "name": "Integral Acquisition Corp 1",
+      "name": "Integral Acquisition Corporatio",
       "sector": "Financial Services",
       "date": "2026-12-21",
       "time": "ยังไม่ระบุเวลา",
       "epsEstimate": null,
-      "marketCapB": null,
+      "marketCapB": 0.03,
       "fcfM": -1.2,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "JHI",
@@ -556,11 +850,18 @@
       "date": "2026-12-21",
       "time": "ยังไม่ระบุเวลา",
       "epsEstimate": null,
-      "marketCapB": 0.1,
+      "marketCapB": null,
       "fcfM": 9.5,
       "cashB": 0.0,
       "debtB": 0.09,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 11.53,
+      "high52w": 14.07,
+      "pctFromHigh": -18.1,
+      "zoneLow": 11.38,
+      "zoneHigh": 11.76,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 10.24
     },
     {
       "symbol": "JL",
@@ -573,7 +874,14 @@
       "fcfM": 3.7,
       "cashB": 0.01,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 2.32,
+      "high52w": 8.22,
+      "pctFromHigh": -71.8,
+      "zoneLow": 2.32,
+      "zoneHigh": 3.68,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 2.09
     },
     {
       "symbol": "JOCM",
@@ -586,7 +894,14 @@
       "fcfM": -0.5,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.18,
+      "high52w": 1.18,
+      "pctFromHigh": 0.0,
+      "zoneLow": 1.18,
+      "zoneHigh": 1.18,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 1.06
     },
     {
       "symbol": "KAYS",
@@ -599,7 +914,14 @@
       "fcfM": -7.5,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.05,
+      "pctFromHigh": -97.3,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "KCRD",
@@ -612,7 +934,14 @@
       "fcfM": -0.0,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.02,
+      "high52w": 0.04,
+      "pctFromHigh": -52.4,
+      "zoneLow": 0.02,
+      "zoneHigh": 0.02,
+      "zoneSignal": "MID",
+      "stopRef": 0.02
     },
     {
       "symbol": "KITL",
@@ -625,7 +954,14 @@
       "fcfM": -0.1,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -84.4,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "KTEL",
@@ -638,7 +974,14 @@
       "fcfM": -1.6,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.05,
+      "high52w": 0.33,
+      "pctFromHigh": -85.5,
+      "zoneLow": 0.02,
+      "zoneHigh": 0.03,
+      "zoneSignal": "MID",
+      "stopRef": 0.02
     },
     {
       "symbol": "LSMG",
@@ -651,7 +994,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "LYRA",
@@ -664,7 +1014,14 @@
       "fcfM": -17.5,
       "cashB": 0.02,
       "debtB": 0.03,
-      "avgSurprisePct": 7.6
+      "avgSurprisePct": 7.6,
+      "price": 0.0,
+      "high52w": 3.94,
+      "pctFromHigh": -100.0,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.03,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.0
     },
     {
       "symbol": "MALG",
@@ -677,7 +1034,14 @@
       "fcfM": 8.8,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.02,
+      "high52w": 1.78,
+      "pctFromHigh": -42.7,
+      "zoneLow": 1.01,
+      "zoneHigh": 1.02,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.91
     },
     {
       "symbol": "MJNA",
@@ -690,7 +1054,14 @@
       "fcfM": 0.6,
       "cashB": 0.0,
       "debtB": 0.01,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -66.7,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "MSS",
@@ -703,7 +1074,14 @@
       "fcfM": -2.4,
       "cashB": 0.0,
       "debtB": 0.05,
-      "avgSurprisePct": -1139.6
+      "avgSurprisePct": -1139.6,
+      "price": 0.86,
+      "high52w": 24.95,
+      "pctFromHigh": -96.6,
+      "zoneLow": 0.75,
+      "zoneHigh": 0.92,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.68
     },
     {
       "symbol": "MWG",
@@ -712,11 +1090,18 @@
       "date": "2026-12-21",
       "time": "ยังไม่ระบุเวลา",
       "epsEstimate": null,
-      "marketCapB": 0.01,
+      "marketCapB": null,
       "fcfM": -2.3,
       "cashB": 0.01,
       "debtB": 0.03,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.26,
+      "high52w": 6.05,
+      "pctFromHigh": -79.2,
+      "zoneLow": 0.7,
+      "zoneHigh": 1.21,
+      "zoneSignal": "MID",
+      "stopRef": 0.63
     },
     {
       "symbol": "OCLN",
@@ -729,7 +1114,14 @@
       "fcfM": -4.7,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": 1.96
+      "avgSurprisePct": 1.96,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -92.3,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "ORIB",
@@ -742,7 +1134,14 @@
       "fcfM": -0.1,
       "cashB": null,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.43,
+      "high52w": 29.9,
+      "pctFromHigh": -98.6,
+      "zoneLow": 0.25,
+      "zoneHigh": 9.87,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.23
     },
     {
       "symbol": "PAVS",
@@ -755,7 +1154,14 @@
       "fcfM": -1.5,
       "cashB": 0.02,
       "debtB": 0.0,
-      "avgSurprisePct": -110.48
+      "avgSurprisePct": -110.48,
+      "price": 2.39,
+      "high52w": 3648.0,
+      "pctFromHigh": -99.9,
+      "zoneLow": 2.09,
+      "zoneHigh": 2.41,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 1.88
     },
     {
       "symbol": "PCOK",
@@ -768,7 +1174,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "AHRO",
@@ -781,7 +1194,14 @@
       "fcfM": 0.8,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -66.7,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "BTAI",
@@ -794,7 +1214,14 @@
       "fcfM": -31.7,
       "cashB": 0.01,
       "debtB": 0.1,
-      "avgSurprisePct": -3.79
+      "avgSurprisePct": -3.79,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "BZYR",
@@ -807,7 +1234,14 @@
       "fcfM": 0.2,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.04,
+      "pctFromHigh": -99.5,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "CBIH",
@@ -820,7 +1254,14 @@
       "fcfM": -0.2,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -87.5,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "CRZY",
@@ -833,7 +1274,14 @@
       "fcfM": null,
       "cashB": 0.01,
       "debtB": 0.01,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 35.47,
+      "high52w": 36.5,
+      "pctFromHigh": -2.8,
+      "zoneLow": 34.0,
+      "zoneHigh": 34.75,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 30.6
     },
     {
       "symbol": "EESE",
@@ -846,7 +1294,14 @@
       "fcfM": -0.4,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.03,
+      "high52w": 0.12,
+      "pctFromHigh": -75.0,
+      "zoneLow": 0.03,
+      "zoneHigh": 0.04,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.03
     },
     {
       "symbol": "EFR",
@@ -859,7 +1314,14 @@
       "fcfM": 24.1,
       "cashB": 0.01,
       "debtB": 0.08,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 10.2,
+      "high52w": 11.36,
+      "pctFromHigh": -10.2,
+      "zoneLow": 10.02,
+      "zoneHigh": 10.11,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 9.02
     },
     {
       "symbol": "ENGN",
@@ -872,7 +1334,14 @@
       "fcfM": -60.9,
       "cashB": 0.27,
       "debtB": 0.03,
-      "avgSurprisePct": 0.04
+      "avgSurprisePct": 0.04,
+      "price": 1.96,
+      "high52w": 12.25,
+      "pctFromHigh": -84.0,
+      "zoneLow": 1.52,
+      "zoneHigh": 1.62,
+      "zoneSignal": "MID",
+      "stopRef": 1.37
     },
     {
       "symbol": "EPAC",
@@ -885,7 +1354,14 @@
       "fcfM": 96.2,
       "cashB": 0.17,
       "debtB": 0.22,
-      "avgSurprisePct": 3.31
+      "avgSurprisePct": 3.31,
+      "price": 34.21,
+      "high52w": 43.97,
+      "pctFromHigh": -22.2,
+      "zoneLow": 33.07,
+      "zoneHigh": 34.67,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 29.76
     },
     {
       "symbol": "JF",
@@ -898,7 +1374,14 @@
       "fcfM": -54.4,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.04,
+      "high52w": 1.24,
+      "pctFromHigh": -16.1,
+      "zoneLow": 0.9,
+      "zoneHigh": 0.91,
+      "zoneSignal": "MID",
+      "stopRef": 0.81
     },
     {
       "symbol": "JHS",
@@ -911,7 +1394,14 @@
       "fcfM": 7.9,
       "cashB": 0.0,
       "debtB": 0.09,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 10.17,
+      "high52w": 11.89,
+      "pctFromHigh": -14.5,
+      "zoneLow": 10.08,
+      "zoneHigh": 10.18,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 9.07
     },
     {
       "symbol": "LVVV",
@@ -924,7 +1414,14 @@
       "fcfM": null,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -62.5,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "PPYA",
@@ -937,7 +1434,14 @@
       "fcfM": -18.1,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 11.01,
+      "high52w": 11.01,
+      "pctFromHigh": 0.0,
+      "zoneLow": 11.01,
+      "zoneHigh": 11.01,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 9.91
     },
     {
       "symbol": "WALD",
@@ -950,7 +1454,14 @@
       "fcfM": -237.7,
       "cashB": 0.01,
       "debtB": 0.15,
-      "avgSurprisePct": -1881.15
+      "avgSurprisePct": -1881.15,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "CYBL",
@@ -963,7 +1474,14 @@
       "fcfM": 7.5,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -76.3,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "CYCA",
@@ -976,7 +1494,14 @@
       "fcfM": -0.4,
       "cashB": 0.01,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.01,
+      "high52w": 0.04,
+      "pctFromHigh": -76.9,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.01,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.0
     },
     {
       "symbol": "MLEC",
@@ -989,20 +1514,34 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": 15.38
+      "avgSurprisePct": 15.38,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "AFB",
-      "name": "AllianceBernstein National Muni",
+      "name": "Alliancebernstein National Municipal Income Fund Inc",
       "sector": "Financial Services",
       "date": "2026-12-24",
       "time": "ยังไม่ระบุเวลา",
       "epsEstimate": null,
-      "marketCapB": 0.27,
+      "marketCapB": null,
       "fcfM": 7.3,
       "cashB": 0.0,
       "debtB": 0.23,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 9.49,
+      "high52w": 11.5,
+      "pctFromHigh": -17.5,
+      "zoneLow": 9.33,
+      "zoneHigh": 9.41,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 8.4
     },
     {
       "symbol": "AGSS",
@@ -1015,20 +1554,34 @@
       "fcfM": -1.7,
       "cashB": 0.0,
       "debtB": 0.01,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.03,
+      "pctFromHigh": -99.2,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "AVK",
-      "name": "Advent Claymore Convertible Sec",
+      "name": "Advent Convertible and Income Fund",
       "sector": "Financial Services",
       "date": "2026-12-28",
       "time": "ยังไม่ระบุเวลา",
       "epsEstimate": null,
-      "marketCapB": 0.44,
+      "marketCapB": null,
       "fcfM": 12.1,
       "cashB": 0.01,
       "debtB": 0.35,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 9.93,
+      "high52w": 13.28,
+      "pctFromHigh": -25.2,
+      "zoneLow": 9.72,
+      "zoneHigh": 10.03,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 8.75
     },
     {
       "symbol": "CCD",
@@ -1041,20 +1594,34 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 20.58,
+      "high52w": 26.99,
+      "pctFromHigh": -23.7,
+      "zoneLow": 18.85,
+      "zoneHigh": 19.6,
+      "zoneSignal": "MID",
+      "stopRef": 16.97
     },
     {
       "symbol": "CHW",
-      "name": "Calamos Global Dynamic Income F",
+      "name": "Calamos Global Dynamic Income Fund",
       "sector": "Financial Services",
       "date": "2026-12-28",
       "time": "ยังไม่ระบุเวลา",
       "epsEstimate": null,
-      "marketCapB": 0.45,
+      "marketCapB": null,
       "fcfM": 19.4,
       "cashB": 0.0,
       "debtB": 0.2,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 6.96,
+      "high52w": 9.18,
+      "pctFromHigh": -24.2,
+      "zoneLow": 6.71,
+      "zoneHigh": 7.03,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 6.04
     },
     {
       "symbol": "CLRI",
@@ -1067,7 +1634,14 @@
       "fcfM": 0.1,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.01,
+      "high52w": 0.01,
+      "pctFromHigh": -46.7,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.01,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.0
     },
     {
       "symbol": "CLWT",
@@ -1080,7 +1654,14 @@
       "fcfM": -1.2,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.16,
+      "high52w": 2.68,
+      "pctFromHigh": -56.7,
+      "zoneLow": 1.05,
+      "zoneHigh": 1.12,
+      "zoneSignal": "MID",
+      "stopRef": 0.95
     },
     {
       "symbol": "CMPD",
@@ -1093,7 +1674,14 @@
       "fcfM": -0.2,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": 23.75
+      "avgSurprisePct": 23.75,
+      "price": 5.4,
+      "high52w": 7.87,
+      "pctFromHigh": -31.4,
+      "zoneLow": 5.5,
+      "zoneHigh": 5.62,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 4.95
     },
     {
       "symbol": "CVM",
@@ -1106,7 +1694,14 @@
       "fcfM": -8.9,
       "cashB": 0.01,
       "debtB": 0.01,
-      "avgSurprisePct": 3.59
+      "avgSurprisePct": 3.59,
+      "price": 1.05,
+      "high52w": 6.75,
+      "pctFromHigh": -84.4,
+      "zoneLow": 1.0,
+      "zoneHigh": 1.17,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.9
     },
     {
       "symbol": "DJCO",
@@ -1119,7 +1714,14 @@
       "fcfM": 7.4,
       "cashB": 0.44,
       "debtB": 0.02,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 475.42,
+      "high52w": 692.5,
+      "pctFromHigh": -31.3,
+      "zoneLow": 466.72,
+      "zoneHigh": 503.72,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 420.05
     },
     {
       "symbol": "ETG",
@@ -1132,7 +1734,14 @@
       "fcfM": 50.1,
       "cashB": 0.0,
       "debtB": 0.37,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 21.68,
+      "high52w": 24.71,
+      "pctFromHigh": -12.3,
+      "zoneLow": 20.85,
+      "zoneHigh": 21.75,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 18.77
     },
     {
       "symbol": "ETO",
@@ -1145,7 +1754,14 @@
       "fcfM": 12.4,
       "cashB": 0.0,
       "debtB": 0.1,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 28.19,
+      "high52w": 32.35,
+      "pctFromHigh": -12.9,
+      "zoneLow": 27.41,
+      "zoneHigh": 28.43,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 24.67
     },
     {
       "symbol": "EVT",
@@ -1158,7 +1774,14 @@
       "fcfM": 12.7,
       "cashB": 0.0,
       "debtB": 0.45,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 26.44,
+      "high52w": 29.65,
+      "pctFromHigh": -10.8,
+      "zoneLow": 25.4,
+      "zoneHigh": 26.33,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 22.86
     },
     {
       "symbol": "EZGO",
@@ -1171,7 +1794,14 @@
       "fcfM": -17.0,
       "cashB": 0.0,
       "debtB": 0.02,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 5.81,
+      "high52w": 1345.5,
+      "pctFromHigh": -99.6,
+      "zoneLow": 1.4,
+      "zoneHigh": 1.62,
+      "zoneSignal": "MID",
+      "stopRef": 1.26
     },
     {
       "symbol": "FUST",
@@ -1184,7 +1814,14 @@
       "fcfM": -0.1,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.08,
+      "high52w": 0.45,
+      "pctFromHigh": -81.8,
+      "zoneLow": 0.08,
+      "zoneHigh": 0.08,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.07
     },
     {
       "symbol": "GTLL",
@@ -1197,7 +1834,14 @@
       "fcfM": -2.7,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.0,
+      "pctFromHigh": -66.7,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "HFUS",
@@ -1210,7 +1854,14 @@
       "fcfM": -0.3,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.9,
+      "high52w": 7.52,
+      "pctFromHigh": -74.7,
+      "zoneLow": 1.9,
+      "zoneHigh": 2.0,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 1.71
     },
     {
       "symbol": "HIX",
@@ -1223,7 +1874,14 @@
       "fcfM": 28.7,
       "cashB": 0.01,
       "debtB": 0.17,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 3.29,
+      "high52w": 4.33,
+      "pctFromHigh": -24.0,
+      "zoneLow": 3.23,
+      "zoneHigh": 3.29,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 2.91
     },
     {
       "symbol": "MFM",
@@ -1236,7 +1894,14 @@
       "fcfM": 5.7,
       "cashB": 0.0,
       "debtB": 0.1,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 4.84,
+      "high52w": 5.67,
+      "pctFromHigh": -14.6,
+      "zoneLow": 4.83,
+      "zoneHigh": 4.89,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 4.35
     },
     {
       "symbol": "MFON",
@@ -1249,11 +1914,18 @@
       "fcfM": -6.4,
       "cashB": 0.0,
       "debtB": 0.02,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "MIN",
-      "name": "MFS Intermediate Income Trust",
+      "name": "Aberdeen Intermediate Income Fund",
       "sector": "Financial Services",
       "date": "2026-12-28",
       "time": "ยังไม่ระบุเวลา",
@@ -1262,7 +1934,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 13.95,
+      "high52w": 15.96,
+      "pctFromHigh": -12.6,
+      "zoneLow": 13.58,
+      "zoneHigh": 13.68,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 12.22
     },
     {
       "symbol": "MKDW",
@@ -1275,7 +1954,14 @@
       "fcfM": null,
       "cashB": 0.0,
       "debtB": 0.01,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.76,
+      "high52w": 12.94,
+      "pctFromHigh": -94.1,
+      "zoneLow": 0.13,
+      "zoneHigh": 0.29,
+      "zoneSignal": "MID",
+      "stopRef": 0.12
     },
     {
       "symbol": "MMT",
@@ -1288,7 +1974,14 @@
       "fcfM": 13.7,
       "cashB": 0.0,
       "debtB": 0.1,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 16.06,
+      "high52w": 19.16,
+      "pctFromHigh": -16.2,
+      "zoneLow": 15.85,
+      "zoneHigh": 16.17,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 14.27
     },
     {
       "symbol": "MODV",
@@ -1301,7 +1994,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": -94.09
+      "avgSurprisePct": -94.09,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "NROM",
@@ -1314,7 +2014,14 @@
       "fcfM": 1.7,
       "cashB": 0.0,
       "debtB": 0.01,
-      "avgSurprisePct": -1.96
+      "avgSurprisePct": -1.96,
+      "price": 0.54,
+      "high52w": 0.77,
+      "pctFromHigh": -29.9,
+      "zoneLow": 0.5,
+      "zoneHigh": 0.53,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.45
     },
     {
       "symbol": "NWGL",
@@ -1327,7 +2034,14 @@
       "fcfM": 9.9,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 2.01,
+      "high52w": 158.4,
+      "pctFromHigh": -98.7,
+      "zoneLow": 1.81,
+      "zoneHigh": 2.08,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 1.63
     },
     {
       "symbol": "PMM",
@@ -1340,20 +2054,34 @@
       "fcfM": null,
       "cashB": null,
       "debtB": 0.02,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 5.66,
+      "high52w": 6.65,
+      "pctFromHigh": -14.9,
+      "zoneLow": 5.44,
+      "zoneHigh": 5.71,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 4.9
     },
     {
       "symbol": "PMO",
-      "name": "Putnam Municipal Opportunities ",
+      "name": "Franklin Municipal Opportunities Trust",
       "sector": "Financial Services",
       "date": "2026-12-28",
       "time": "ยังไม่ระบุเวลา",
       "epsEstimate": null,
-      "marketCapB": 0.27,
+      "marketCapB": null,
       "fcfM": null,
       "cashB": null,
       "debtB": 0.02,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 9.48,
+      "high52w": 10.87,
+      "pctFromHigh": -12.8,
+      "zoneLow": 9.07,
+      "zoneHigh": 9.45,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 8.16
     },
     {
       "symbol": "RGBP",
@@ -1366,7 +2094,14 @@
       "fcfM": 0.1,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.01,
+      "pctFromHigh": -99.1,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "WDSP",
@@ -1379,7 +2114,14 @@
       "fcfM": null,
       "cashB": null,
       "debtB": null,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": null,
+      "high52w": null,
+      "pctFromHigh": null,
+      "zoneLow": null,
+      "zoneHigh": null,
+      "zoneSignal": null,
+      "stopRef": null
     },
     {
       "symbol": "AIXI",
@@ -1392,7 +2134,14 @@
       "fcfM": 21.8,
       "cashB": 0.0,
       "debtB": 0.05,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.59,
+      "high52w": 379.4,
+      "pctFromHigh": -99.6,
+      "zoneLow": 1.35,
+      "zoneHigh": 1.54,
+      "zoneSignal": "MID",
+      "stopRef": 1.22
     },
     {
       "symbol": "CHNR",
@@ -1405,7 +2154,14 @@
       "fcfM": -5.2,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 3.12,
+      "high52w": 5.8,
+      "pctFromHigh": -46.2,
+      "zoneLow": 2.9,
+      "zoneHigh": 3.06,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 2.61
     },
     {
       "symbol": "NRT",
@@ -1418,7 +2174,14 @@
       "fcfM": null,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 6.2,
+      "high52w": 10.49,
+      "pctFromHigh": -40.9,
+      "zoneLow": 5.91,
+      "zoneHigh": 6.23,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 5.32
     },
     {
       "symbol": "SRL",
@@ -1431,7 +2194,14 @@
       "fcfM": 10.2,
       "cashB": 0.05,
       "debtB": 0.04,
-      "avgSurprisePct": 236.61
+      "avgSurprisePct": 236.61,
+      "price": 5.03,
+      "high52w": 10.39,
+      "pctFromHigh": -51.6,
+      "zoneLow": 3.06,
+      "zoneHigh": 3.51,
+      "zoneSignal": "MID",
+      "stopRef": 2.75
     },
     {
       "symbol": "TAYD",
@@ -1444,7 +2214,14 @@
       "fcfM": 8.6,
       "cashB": 0.05,
       "debtB": 0.0,
-      "avgSurprisePct": -25.82
+      "avgSurprisePct": -25.82,
+      "price": 59.41,
+      "high52w": 90.37,
+      "pctFromHigh": -34.3,
+      "zoneLow": 52.5,
+      "zoneHigh": 55.05,
+      "zoneSignal": "MID",
+      "stopRef": 47.25
     },
     {
       "symbol": "VWAV",
@@ -1457,7 +2234,14 @@
       "fcfM": null,
       "cashB": 0.01,
       "debtB": 0.03,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.22,
+      "high52w": 63200.0,
+      "pctFromHigh": -100.0,
+      "zoneLow": 1.13,
+      "zoneHigh": 2.6,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 1.02
     },
     {
       "symbol": "WFF",
@@ -1470,7 +2254,14 @@
       "fcfM": -12.7,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.6,
+      "high52w": 12650.0,
+      "pctFromHigh": -100.0,
+      "zoneLow": 0.53,
+      "zoneHigh": 9.9,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.48
     },
     {
       "symbol": "DVLT",
@@ -1483,7 +2274,14 @@
       "fcfM": -124.2,
       "cashB": 0.0,
       "debtB": 0.01,
-      "avgSurprisePct": -10.09
+      "avgSurprisePct": -10.09,
+      "price": 0.02,
+      "high52w": 1.5,
+      "pctFromHigh": -98.7,
+      "zoneLow": 0.02,
+      "zoneHigh": 0.02,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 0.02
     },
     {
       "symbol": "NIPG",
@@ -1496,7 +2294,14 @@
       "fcfM": -4.2,
       "cashB": 0.01,
       "debtB": 0.05,
-      "avgSurprisePct": -424.74
+      "avgSurprisePct": -424.74,
+      "price": 1.51,
+      "high52w": 35.55,
+      "pctFromHigh": -95.8,
+      "zoneLow": 1.4,
+      "zoneHigh": 2.05,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 1.26
     },
     {
       "symbol": "SJ",
@@ -1509,7 +2314,14 @@
       "fcfM": 89.0,
       "cashB": 0.33,
       "debtB": 0.02,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 1.05,
+      "high52w": 1.63,
+      "pctFromHigh": -35.6,
+      "zoneLow": 0.7,
+      "zoneHigh": 0.82,
+      "zoneSignal": "MID",
+      "stopRef": 0.63
     },
     {
       "symbol": "YMT",
@@ -1522,7 +2334,14 @@
       "fcfM": -42.8,
       "cashB": 0.11,
       "debtB": 0.13,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.98,
+      "high52w": 532.8,
+      "pctFromHigh": -99.8,
+      "zoneLow": 0.25,
+      "zoneHigh": 0.5,
+      "zoneSignal": "MID",
+      "stopRef": 0.23
     },
     {
       "symbol": "BRW",
@@ -1535,7 +2354,14 @@
       "fcfM": 13.7,
       "cashB": 0.02,
       "debtB": 0.05,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 5.65,
+      "high52w": 7.1,
+      "pctFromHigh": -20.4,
+      "zoneLow": 5.5,
+      "zoneHigh": 5.65,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 4.95
     },
     {
       "symbol": "OWPC",
@@ -1548,7 +2374,14 @@
       "fcfM": 0.8,
       "cashB": 0.0,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 0.0,
+      "high52w": 0.03,
+      "pctFromHigh": -99.1,
+      "zoneLow": 0.0,
+      "zoneHigh": 0.0,
+      "zoneSignal": "MID",
+      "stopRef": 0.0
     },
     {
       "symbol": "SABA",
@@ -1561,7 +2394,14 @@
       "fcfM": null,
       "cashB": 0.01,
       "debtB": 0.0,
-      "avgSurprisePct": null
+      "avgSurprisePct": null,
+      "price": 7.5,
+      "high52w": 8.69,
+      "pctFromHigh": -13.7,
+      "zoneLow": 7.28,
+      "zoneHigh": 7.37,
+      "zoneSignal": "BUY_ZONE",
+      "stopRef": 6.55
     }
   ]
 }
