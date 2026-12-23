@@ -13,14 +13,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+
+      - name: Install dependencies
+        run: pip install requests yfinance
+
       - name: Fetch earnings
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
         run: python scripts/fetch_earnings.py
+
       - name: Commit updated JSON
         run: |
           git config user.name "github-actions[bot]"
