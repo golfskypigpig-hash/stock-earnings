@@ -5,43 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Earnings Screener</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
     h1 { font-size: 1.4rem; margin-bottom: 4px; }
-    .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px; }
+    .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; cursor: pointer; }
+    .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .symbol { font-weight: 700; font-size: 1.15rem; color: #38bdf8; }
     .name { color: #cbd5e1; font-size: 0.9rem; margin-left: 6px; font-weight: 400; }
     .sub { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
     .badge { display: inline-block; background: #0f766e; color: #ccfbf1; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; margin-right: 6px; margin-top: 6px; }
+    .badge.sector { background: #312e81; color: #e0e7ff; }
   </style>
 </head>
 <body>
-  <h1>คัดหุ้นประกาศงบเดือนนี้ (Mid-Large Cap | >5 ปี | FCF+)</h1>
+  <h1>หุ้นประกาศงบเดือนนี้ (Mid-Large Cap)</h1>
   <div class="meta" id="meta">กำลังโหลดข้อมูล...</div>
+  <div class="filters" id="filters"></div>
   <div id="list"></div>
   <script>
+    let allEvents = [];
+    let activeGroup = "ALL";
+
+    function mapGroup(raw) {
+      const s = (raw || "").toLowerCase();
+      if (s.includes("tech") || s.includes("semiconductor") || s.includes("software")) return "กลุ่มเทค";
+      if (s.includes("health") || s.includes("pharma") || s.includes("biotech") || s.includes("medical")) return "กลุ่มยา/สุขภาพ";
+      if (s.includes("financ") || s.includes("bank") || s.includes("insurance")) return "กลุ่มการเงิน";
+      if (s.includes("industr") || s.includes("aerospace") || s.includes("machinery")) return "กลุ่มอุตสาหกรรม";
+      if (s.includes("energy") || s.includes("oil") || s.includes("utilit")) return "กลุ่มพลังงาน";
+      if (s.includes("consumer")) return "กลุ่มผู้บริโภค";
+      return raw || "อื่นๆ";
+    }
+
+    function renderFilters() {
+      const groups = ["ALL", ...new Set(allEvents.map(e => mapGroup(e.sector)))];
+      const wrap = document.getElementById("filters");
+      wrap.innerHTML = groups.map(g => {
+        const label = g === "ALL" ? `ทั้งหมด (${allEvents.length})` : `${g} (${allEvents.filter(e => mapGroup(e.sector) === g).length})`;
+        return `<button class="btn ${activeGroup === g ? "active" : ""}" onclick="selectGroup('${g.replace(/'/g, "\\'")}')">${label}</button>`;
+      }).join("");
+    }
+
+    function selectGroup(group) {
+      activeGroup = group;
+      renderFilters();
+      renderList();
+    }
+
+    function renderList() {
+      const filtered = activeGroup === "ALL"
+        ? allEvents
+        : allEvents.filter(e => mapGroup(e.sector) === activeGroup);
+
+      const list = document.getElementById("list");
+      list.innerHTML = filtered.length
+        ? filtered.map(e => `
+          <div class="card">
+            <div>
+              <div><span class="symbol">${e.symbol}</span><span class="name">${e.name ?? ""}</span></div>
+              <div class="sub">${e.time} | คาดการณ์ EPS: ${e.epsEstimate ?? "-"}</div>
+              <div>
+                <span class="badge sector">${mapGroup(e.sector)}</span>
+                <span class="badge">Mcap $${e.marketCapB}B</span>
+              </div>
+            </div>
+            <div style="text-align:right; white-space:nowrap; font-weight:600;">${e.date}</div>
+          </div>
+        `).join("")
+        : `<div class="card">ไม่มีหุ้นในกลุ่มนี้ที่ผ่านเกณฑ์ในเดือนนี้</div>`;
+    }
+
     fetch("earnings.json?t=" + Date.now())
       .then(r => r.json())
       .then(data => {
+        allEvents = data.events || [];
         document.getElementById("meta").textContent =
           `ช่วงวันที่: ${data.range} | ตรวจไป ${data.checked ?? "-"} บริษัท | อัปเดตล่าสุด: ${data.updatedAt}`;
-        const list = document.getElementById("list");
-        list.innerHTML = data.events.length
-          ? data.events.map(e => `
-            <div class="card">
-              <div>
-                <div><span class="symbol">${e.symbol}</span><span class="name">${e.name ?? ""}</span></div>
-                <div class="sub">${e.time} | คาดการณ์ EPS: ${e.epsEstimate ?? "-"}</div>
-                <div>
-                  <span class="badge">อายุ ${e.ageYears} ปี</span>
-                  <span class="badge">Mcap $${e.marketCapB}B</span>
-                  <span class="badge">FCF +$${e.fcfM}M</span>
-                </div>
-              </div>
-              <div style="text-align:right; white-space:nowrap; font-weight:600;">${e.date}</div>
-            </div>
-          `).join("")
-          : `<div class="card">ยังไม่พบหุ้นที่ผ่านครบทั้ง 4 เงื่อนไขในเดือนนี้</div>`;
+        renderFilters();
+        renderList();
       })
       .catch(() => {
         document.getElementById("meta").textContent = "ยังไม่มี earnings.json ให้กดรัน Workflow ใน Actions ก่อน";
