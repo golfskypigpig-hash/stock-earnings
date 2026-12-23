@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Earnings Dashboard - ถือยาว</title>
+  <title>Earnings Dashboard - ถือยาว & Demand Zone</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    body { font-family: system-ui, sans-serif; max-width: 920px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
     h1 { font-size: 1.4rem; margin-bottom: 4px; }
     .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 14px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; justify-content: space-between; }
@@ -22,6 +22,10 @@
     .badge.sector { background: #312e81; color: #e0e7ff; }
     .badge.neg { background: #7f1d1d; color: #fee2e2; }
     .badge.neu { background: #334155; color: #cbd5e1; }
+    .badge.zone-buy { background: #14532d; color: #dcfce7; font-weight: 600; }
+    .badge.zone-mid { background: #713f12; color: #fef9c3; font-weight: 600; }
+    .badge.zone-ext { background: #7f1d1d; color: #fee2e2; font-weight: 600; }
+    .zone-box { margin-top: 10px; padding: 10px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     .note-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid #334155; display: flex; flex-direction: column; gap: 8px; }
     .note-row { display: flex; gap: 8px; flex-wrap: wrap; }
     select, textarea { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px; padding: 6px 8px; font-size: 0.85rem; font-family: inherit; }
@@ -31,7 +35,7 @@
   </style>
 </head>
 <body>
-  <h1>ปฏิทินงบเดือนนี้ & เช็กสุขภาพถือยาว</h1>
+  <h1>ปฏิทินงบเดือนนี้ & เช็กโซนรับถือยาว</h1>
   <div class="meta" id="meta">กำลังโหลดข้อมูล...</div>
 
   <div class="toolbar">
@@ -42,7 +46,7 @@
     </div>
     <div class="btn-group">
       <button type="button" class="btn active" id="view-CAL">โหมดปฏิทิน</button>
-      <button type="button" class="btn" id="view-LT">การ์ดสรุปถือยาว</button>
+      <button type="button" class="btn" id="view-LT">การ์ดถือยาว + โซนรับ</button>
     </div>
   </div>
 
@@ -78,6 +82,13 @@
       return `${prefix}${val}${suffix}`;
     }
 
+    function zoneBadge(sig) {
+      if (sig === "BUY_ZONE") return `<span class="badge zone-buy">ใกล้โซนรับ</span>`;
+      if (sig === "EXTENDED") return `<span class="badge zone-ext">ตึง/ใกล้ยอด</span>`;
+      if (sig === "MID") return `<span class="badge zone-mid">กลางทาง</span>`;
+      return `<span class="badge neu">ไม่มีข้อมูลโซน</span>`;
+    }
+
     function updateButtons() {
       ["TECH", "PHARMA", "ALL"].forEach(k => {
         const el = document.getElementById("btn-" + k);
@@ -107,7 +118,16 @@
         const surpClass = e.avgSurprisePct == null ? "neu" : e.avgSurprisePct >= 0 ? "" : "neg";
         const saved = loadNote(e.symbol);
         const status = saved.status || "รอดูงบ";
-        const text = (saved.text || "").replace(/"/g, "&quot;");
+
+        const zoneBlock = (e.zoneLow != null && e.zoneHigh != null) ? `
+          <div class="zone-box">
+            <div>${zoneBadge(e.zoneSignal)}</div>
+            <div>ราคาล่าสุด: <b>$${e.price ?? "-"}</b></div>
+            <div>จาก 52W High: <b>${e.pctFromHigh != null ? e.pctFromHigh + "%" : "-"}</b></div>
+            <div>Demand Zone: <b>$${e.zoneLow} – $${e.zoneHigh}</b></div>
+            <div>คัทอ้างอิง (-10% จากขอบล่าง): <b>$${e.stopRef ?? "-"}</b></div>
+          </div>
+        ` : "";
 
         const ltDetails = viewMode === "LT" ? `
           <div class="badges">
@@ -117,6 +137,7 @@
             <span class="badge neu">Cash ${fmtNum(e.cashB, "B", "$")} / Debt ${fmtNum(e.debtB, "B", "$")}</span>
             <span class="badge ${surpClass}">Surprise 4Q: ${e.avgSurprisePct != null ? (e.avgSurprisePct >= 0 ? "+" : "") + e.avgSurprisePct + "%" : "-"}</span>
           </div>
+          ${zoneBlock}
           <div class="note-box">
             <div class="note-row">
               <select data-sym="${e.symbol}" class="lt-status">
@@ -131,6 +152,7 @@
         ` : `
           <div class="badges">
             <span class="badge sector">${gLabel}</span>
+            ${e.zoneSignal ? zoneBadge(e.zoneSignal) : ""}
           </div>
         `;
 
