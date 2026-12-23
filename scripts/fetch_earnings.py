@@ -7,7 +7,7 @@ import requests
 import yfinance as yf
 
 API_KEY = os.environ["FINNHUB_API_KEY"]
-MAX_TO_CHECK = 120  # จำนวนสูงสุดที่สแกนต่อรอบ เพื่อไม่ให้ Action รันนานเกินไป
+MAX_TO_CHECK = 120
 
 now = datetime.now(timezone.utc)
 year, month = now.year, now.month
@@ -43,6 +43,45 @@ hour_map = {
     "dmh": "ระหว่างตลาดเปิด (DMH)",
 }
 
+def calc_demand_zone(hist):
+    if hist is None or hist.empty or len(hist) < 20:
+        return None
+    lows = hist["Low"].dropna().tolist()
+    closes = hist["Close"].dropna().tolist()
+    if not lows or not closes:
+        return None
+
+    current_price = float(closes[-1])
+    high_52w = float(hist["High"].dropna().max())
+    pct_from_high = round(((current_price - high_52w) / high_52w) * 100, 1) if high_52w else None
+
+    # ใช้ข้อมูล 60 วันทำการล่าสุดหาฐานโซนรับ (เปอร์เซ็นไทล์ล่างของ Low ถึงช่วงฐาน)
+    recent_lows = sorted(float(x) for x in lows[-60:])
+    n = len(recent_lows)
+    zone_low = round(recent_lows[max(0, int(n * 0.05))], 2)
+    zone_high = round(recent_lows[max(0, int(n * 0.25))], 2)
+    if zone_high < zone_low:
+        zone_high = zone_low
+
+    if current_price <= zone_high * 1.03:
+        zone_signal = "BUY_ZONE"
+    elif pct_from_high is not None and pct_from_high >= -5:
+        zone_signal = "EXTENDED"
+    else:
+        zone_signal = "MID"
+
+    stop_ref = round(zone_low * 0.90, 2)
+
+    return {
+        "price": round(current_price, 2),
+        "high52w": round(high_52w, 2),
+        "pctFromHigh": pct_from_high,
+        "zoneLow": zone_low,
+        "zoneHigh": zone_high,
+        "zoneSignal": zone_signal,
+        "stopRef": stop_ref,
+    }
+
 events = []
 checked = 0
 
@@ -59,6 +98,7 @@ for item in candidates:
     total_cash_b = None
     total_debt_b = None
     avg_surprise_pct = None
+    dz = None
 
     try:
         prof_res = requests.get(
@@ -79,10 +119,10 @@ for item in candidates:
             timeout=15,
         )
         if earn_res.ok:
-            hist = earn_res.json() or []
+            hist_e = earn_res.json() or []
             surprises = [
                 h.get("surprisePercent")
-                for h in hist[:4]
+                for h in hist_e[:4]
                 if h.get("surprisePercent") is not None
             ]
             if surprises:
@@ -91,7 +131,8 @@ for item in candidates:
         pass
 
     try:
-        info = yf.Ticker(sym).info or {}
+        tkr = yf.Ticker(sym)
+        info = tkr.info or {}
         name = info.get("shortName") or name
         sector = info.get("sector") or sector
         if info.get("marketCap"):
@@ -102,6 +143,9 @@ for item in candidates:
             total_cash_b = round(info["totalCash"] / 1e9, 2)
         if info.get("totalDebt") is not None:
             total_debt_b = round(info["totalDebt"] / 1e9, 2)
+
+        hist_px = tkr.history(period="1y", auto_adjust=False)
+        dz = calc_demand_zone(hist_px)
     except Exception:
         pass
 
@@ -117,6 +161,13 @@ for item in candidates:
         "cashB": total_cash_b,
         "debtB": total_debt_b,
         "avgSurprisePct": avg_surprise_pct,
+        "price": dz["price"] if dz else None,
+        "high52w": dz["high52w"] if dz else None,
+        "pctFromHigh": dz["pctFromHigh"] if dz else None,
+        "zoneLow": dz["zoneLow"] if dz else None,
+        "zoneHigh": dz["zoneHigh"] if dz else None,
+        "zoneSignal": dz["zoneSignal"] if dz else None,
+        "stopRef": dz["stopRef"] if dz else None,
     })
 
     time.sleep(1.1)
