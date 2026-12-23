@@ -8,19 +8,20 @@ import yfinance as yf
 
 API_KEY = os.environ["FINNHUB_API_KEY"]
 
-# เงื่อนไขการกรอง (ปรับตัวเลขได้ตามต้องการ)
-MIN_MARKET_CAP = 2_000_000_000   # 2 พันล้านดอลลาร์ (ขนาดกลาง Mid-Cap ขึ้นไป)
-MIN_YEARS_OLD = 5                # เปิดกิจการ/IPO มาแล้วมากกว่า 5 ปี
-MAX_TO_CHECK = 120               # จำกัดจำนวนหุ้นที่ดึงข้อมูลลึกต่อรอบ เพื่อไม่ให้รันนานเกินไป
+# เงื่อนไขการกรอง
+MIN_MARKET_CAP = 2_000_000_000   # Mid-Cap ขึ้นไป ($2B)
+MIN_YEARS_OLD = 5                # เปิดกิจการ/IPO > 5 ปี
+MAX_TO_CHECK = 120               # สแกนสูงสุดต่อรอบ
 
 now = datetime.now(timezone.utc)
 year, month = now.year, now.month
 last_day = calendar.monthrange(year, month)[1]
 
+# เอาเฉพาะตั้งแต่วันที่ 1 ถึงวันสุดท้ายของเดือนปัจจุบันเท่านั้น
 from_date = f"{year}-{month:02d}-01"
 to_date = f"{year}-{month:02d}-{last_day:02d}"
+current_month_prefix = f"{year}-{month:02d}-"
 
-# 1. ดึงปฏิทินงบทั้งเดือนปัจจุบันจาก Finnhub
 res = requests.get(
     "https://finnhub.io/api/v1/calendar/earnings",
     params={"from": from_date, "to": to_date, "token": API_KEY},
@@ -29,12 +30,15 @@ res = requests.get(
 res.raise_for_status()
 raw_events = res.json().get("earningsCalendar", [])
 
-# เอาเฉพาะหุ้นสหรัฐฯ ที่มีตัวย่อปกติ (ไม่เอาตัวย่อยาว/มีจุด) และเรียงเอาไม่ซ้ำ
 seen = set()
 candidates = []
 for item in raw_events:
     sym = item.get("symbol", "").upper().strip()
-    if not sym or sym in seen or "." in sym or len(sym) > 5:
+    ev_date = (item.get("date") or "").strip()
+    if not sym or not ev_date or sym in seen or "." in sym or len(sym) > 5:
+        continue
+    # บังคับให้วันที่ต้องขึ้นต้นด้วย ปี-เดือน ปัจจุบันเท่านั้น
+    if not ev_date.startswith(current_month_prefix):
         continue
     seen.add(sym)
     candidates.append(item)
@@ -55,7 +59,6 @@ for item in candidates:
     checked += 1
 
     try:
-        # 2. เช็คอายุบริษัท (จากวัน IPO ใน Finnhub)
         prof_res = requests.get(
             "https://finnhub.io/api/v1/stock/profile2",
             params={"symbol": sym, "token": API_KEY},
@@ -64,7 +67,7 @@ for item in candidates:
         profile = prof_res.json() if prof_res.ok else {}
         ipo_str = profile.get("ipo", "")
         if not ipo_str:
-            time.sleep(1.05)  # กันติดลิมิต Finnhub 60 ครั้ง/นาที
+            time.sleep(1.05)
             continue
 
         ipo_date = datetime.strptime(ipo_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
@@ -73,17 +76,12 @@ for item in candidates:
             time.sleep(1.05)
             continue
 
-        # 3 & 4. เช็คขนาดบริษัท (Market Cap) และกระแสเงินสด (Free Cash Flow) ด้วย yfinance
         ticker = yf.Ticker(sym)
         info = ticker.info or {}
         mcap = info.get("marketCap") or 0
         fcf = info.get("freeCashflow")
 
-        if mcap < MIN_MARKET_CAP:
-            time.sleep(1.05)
-            continue
-
-        if fcf is None or fcf <= 0:
+        if mcap < MIN_MARKET_CAP or fcf is None or fcf <= 0:
             time.sleep(1.05)
             continue
 
@@ -118,4 +116,4 @@ with open("docs/earnings.json", "w", encoding="utf-8") as f:
         indent=2,
     )
 
-print(f"Checked {checked} stocks, passed {len(passed)} stocks.")
+print(f"Month {current_month_prefix[:-1]} | Checked {checked}, passed {len(passed)}.")
