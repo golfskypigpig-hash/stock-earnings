@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watchlist Earnings Calendar</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .symbol { font-weight: 700; font-size: 1.15rem; color: #38bdf8; }
+    .date { font-weight: 600; color: #f8fafc; }
+    .sub { color: #94a3b8; font-size: 0.85rem; margin-top: 2px; }
+    .empty { background: #1e293b; padding: 20px; border-radius: 10px; color: #94a3b8; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>ปฏิทินประกาศงบ (Watchlist)</h1>
+  <div class="meta" id="meta">กำลังโหลดข้อมูล...</div>
+  <div id="list"></div>
+
+  <script>
+    fetch("earnings.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("meta").textContent =
+          `ช่วงวันที่: ${data.range} | อัปเดตล่าสุด: ${data.updatedAt}`;
+        const list = document.getElementById("list");
+        if (!data.events.length) {
+          list.innerHTML = `<div class="empty">ไม่มีหุ้นใน Watchlist ที่ประกาศงบในช่วง 30 วันข้างหน้า</div>`;
+          return;
+        }
+        list.innerHTML = data.events.map(e => `
+          <div class="card">
+            <div>
+              <div class="symbol">${e.symbol}</div>
+              <div class="sub">${e.time}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="date">${e.date}</div>
+              <div class="sub">คาดการณ์ EPS: ${e.epsEstimate ?? "-"}</div>
+            </div>
+          </div>
+        `).join("");
+      })
+      .catch(() => {
+        document.getElementById("meta").textContent = "ยังไม่มีไฟล์ earnings.json (ลองกดรัน Workflow ใน GitHub Actions ก่อน)";
+      });
+  </script>
+</body>
+</html>
