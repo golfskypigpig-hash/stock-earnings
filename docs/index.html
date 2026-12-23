@@ -3,79 +3,190 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Earnings Screener</title>
+  <title>Earnings Dashboard - ถือยาว</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
     h1 { font-size: 1.4rem; margin-bottom: 4px; }
     .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 14px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; cursor: pointer; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; justify-content: space-between; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 999px; padding: 7px 15px; font-size: 0.88rem; cursor: pointer; }
     .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .symbol { font-weight: 700; font-size: 1.15rem; color: #38bdf8; }
     .name { color: #cbd5e1; font-size: 0.9rem; margin-left: 6px; font-weight: 400; }
     .sub { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
-    .badge { display: inline-block; background: #0f766e; color: #ccfbf1; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; margin-right: 6px; margin-top: 6px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { display: inline-block; background: #0f766e; color: #ccfbf1; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; }
     .badge.sector { background: #312e81; color: #e0e7ff; }
+    .badge.neg { background: #7f1d1d; color: #fee2e2; }
+    .badge.neu { background: #334155; color: #cbd5e1; }
+    .note-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid #334155; display: flex; flex-direction: column; gap: 8px; }
+    .note-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    select, textarea { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px; padding: 6px 8px; font-size: 0.85rem; font-family: inherit; }
+    textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 44px; }
+    .date-box { text-align: right; white-space: nowrap; }
+    .date-main { font-weight: 700; font-size: 0.98rem; }
   </style>
 </head>
 <body>
-  <h1>หุ้นประกาศงบเดือนนี้ (Mid-Large Cap)</h1>
+  <h1>ปฏิทินงบเดือนนี้ & เช็กสุขภาพถือยาว</h1>
   <div class="meta" id="meta">กำลังโหลดข้อมูล...</div>
-  <div class="filters" id="filters"></div>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button type="button" class="btn active" id="btn-TECH">กลุ่มเทค</button>
+      <button type="button" class="btn" id="btn-PHARMA">กลุ่มยา</button>
+      <button type="button" class="btn" id="btn-ALL">ทั้งหมด</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn active" id="view-CAL">โหมดปฏิทิน</button>
+      <button type="button" class="btn" id="view-LT">การ์ดสรุปถือยาว</button>
+    </div>
+  </div>
+
   <div id="list"></div>
+
   <script>
+    const GROUP_LABELS = { TECH: "กลุ่มเทค", PHARMA: "กลุ่มยา", ALL: "ทั้งหมด" };
     let allEvents = [];
-    let activeGroup = "ALL";
+    let activeGroup = "TECH";
+    let viewMode = "CAL";
 
-    function mapGroup(raw) {
+    function loadNote(sym) {
+      try {
+        return JSON.parse(localStorage.getItem("lt_note_" + sym) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveNote(sym, status, text) {
+      localStorage.setItem("lt_note_" + sym, JSON.stringify({ status, text }));
+    }
+
+    function detectGroup(raw) {
       const s = (raw || "").toLowerCase();
-      if (s.includes("tech") || s.includes("semiconductor") || s.includes("software")) return "กลุ่มเทค";
-      if (s.includes("health") || s.includes("pharma") || s.includes("biotech") || s.includes("medical")) return "กลุ่มยา/สุขภาพ";
-      if (s.includes("financ") || s.includes("bank") || s.includes("insurance")) return "กลุ่มการเงิน";
-      if (s.includes("industr") || s.includes("aerospace") || s.includes("machinery")) return "กลุ่มอุตสาหกรรม";
-      if (s.includes("energy") || s.includes("oil") || s.includes("utilit")) return "กลุ่มพลังงาน";
-      if (s.includes("consumer")) return "กลุ่มผู้บริโภค";
-      return raw || "อื่นๆ";
+      if (s.includes("tech") || s.includes("semiconductor") || s.includes("software") || s.includes("computer") || s.includes("electronic")) return "TECH";
+      if (s.includes("pharma") || s.includes("drug") || s.includes("biotech") || s.includes("health") || s.includes("medical")) return "PHARMA";
+      return "OTHER";
     }
 
-    function renderFilters() {
-      const groups = ["ALL", ...new Set(allEvents.map(e => mapGroup(e.sector)))];
-      const wrap = document.getElementById("filters");
-      wrap.innerHTML = groups.map(g => {
-        const label = g === "ALL" ? `ทั้งหมด (${allEvents.length})` : `${g} (${allEvents.filter(e => mapGroup(e.sector) === g).length})`;
-        return `<button class="btn ${activeGroup === g ? "active" : ""}" onclick="selectGroup('${g.replace(/'/g, "\\'")}')">${label}</button>`;
-      }).join("");
+    function fmtNum(val, suffix, prefix = "") {
+      if (val === null || val === undefined) return "-";
+      return `${prefix}${val}${suffix}`;
     }
 
-    function selectGroup(group) {
-      activeGroup = group;
-      renderFilters();
-      renderList();
+    function updateButtons() {
+      ["TECH", "PHARMA", "ALL"].forEach(k => {
+        const el = document.getElementById("btn-" + k);
+        const count = k === "ALL" ? allEvents.length : allEvents.filter(e => detectGroup(e.sector) === k).length;
+        el.textContent = `${GROUP_LABELS[k]} (${count})`;
+        el.classList.toggle("active", activeGroup === k);
+      });
+      document.getElementById("view-CAL").classList.toggle("active", viewMode === "CAL");
+      document.getElementById("view-LT").classList.toggle("active", viewMode === "LT");
     }
 
     function renderList() {
       const filtered = activeGroup === "ALL"
         ? allEvents
-        : allEvents.filter(e => mapGroup(e.sector) === activeGroup);
+        : allEvents.filter(e => detectGroup(e.sector) === activeGroup);
 
       const list = document.getElementById("list");
-      list.innerHTML = filtered.length
-        ? filtered.map(e => `
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card">ไม่มีหุ้น${GROUP_LABELS[activeGroup]}ในรอบเดือนนี้</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(e => {
+        const g = detectGroup(e.sector);
+        const gLabel = g === "TECH" ? "กลุ่มเทค" : g === "PHARMA" ? "กลุ่มยา" : (e.sector || "อื่นๆ");
+        const fcfClass = e.fcfM == null ? "neu" : e.fcfM >= 0 ? "" : "neg";
+        const surpClass = e.avgSurprisePct == null ? "neu" : e.avgSurprisePct >= 0 ? "" : "neg";
+        const saved = loadNote(e.symbol);
+        const status = saved.status || "รอดูงบ";
+        const text = (saved.text || "").replace(/"/g, "&quot;");
+
+        const ltDetails = viewMode === "LT" ? `
+          <div class="badges">
+            <span class="badge sector">${gLabel}</span>
+            <span class="badge neu">Mcap ${fmtNum(e.marketCapB, "B", "$")}</span>
+            <span class="badge ${fcfClass}">FCF ${e.fcfM != null ? (e.fcfM >= 0 ? "+" : "") + "$" + e.fcfM + "M" : "-"}</span>
+            <span class="badge neu">Cash ${fmtNum(e.cashB, "B", "$")} / Debt ${fmtNum(e.debtB, "B", "$")}</span>
+            <span class="badge ${surpClass}">Surprise 4Q: ${e.avgSurprisePct != null ? (e.avgSurprisePct >= 0 ? "+" : "") + e.avgSurprisePct + "%" : "-"}</span>
+          </div>
+          <div class="note-box">
+            <div class="note-row">
+              <select data-sym="${e.symbol}" class="lt-status">
+                <option value="รอดูงบ" ${status === "รอดูงบ" ? "selected" : ""}>รอดูงบ</option>
+                <option value="แบ่งไม้" ${status === "แบ่งไม้" ? "selected" : ""}>แบ่งไม้</option>
+                <option value="ถือยาว" ${status === "ถือยาว" ? "selected" : ""}>ถือยาว</option>
+                <option value="ข้าม" ${status === "ข้าม" ? "selected" : ""}>ข้าม</option>
+              </select>
+            </div>
+            <textarea data-sym="${e.symbol}" class="lt-text" placeholder="จดเหตุผลที่ถือ + ความเสี่ยงหลัก...">${saved.text || ""}</textarea>
+          </div>
+        ` : `
+          <div class="badges">
+            <span class="badge sector">${gLabel}</span>
+          </div>
+        `;
+
+        return `
           <div class="card">
-            <div>
-              <div><span class="symbol">${e.symbol}</span><span class="name">${e.name ?? ""}</span></div>
-              <div class="sub">${e.time} | คาดการณ์ EPS: ${e.epsEstimate ?? "-"}</div>
+            <div class="card-top">
               <div>
-                <span class="badge sector">${mapGroup(e.sector)}</span>
-                <span class="badge">Mcap $${e.marketCapB}B</span>
+                <div><span class="symbol">${e.symbol}</span><span class="name">${e.name ?? ""}</span></div>
+                <div class="sub">${e.time} | คาดการณ์ EPS: ${e.epsEstimate ?? "-"}</div>
+              </div>
+              <div class="date-box">
+                <div class="date-main">${e.date}</div>
               </div>
             </div>
-            <div style="text-align:right; white-space:nowrap; font-weight:600;">${e.date}</div>
+            ${ltDetails}
           </div>
-        `).join("")
-        : `<div class="card">ไม่มีหุ้นในกลุ่มนี้ที่ผ่านเกณฑ์ในเดือนนี้</div>`;
+        `;
+      }).join("");
+
+      if (viewMode === "LT") {
+        list.querySelectorAll(".lt-status").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const sym = sel.dataset.sym;
+            const txt = list.querySelector(`.lt-text[data-sym="${sym}"]`).value;
+            saveNote(sym, sel.value, txt);
+          });
+        });
+        list.querySelectorAll(".lt-text").forEach(ta => {
+          ta.addEventListener("input", () => {
+            const sym = ta.dataset.sym;
+            const st = list.querySelector(`.lt-status[data-sym="${sym}"]`).value;
+            saveNote(sym, st, ta.value);
+          });
+        });
+      }
     }
+
+    ["TECH", "PHARMA", "ALL"].forEach(k => {
+      document.getElementById("btn-" + k).addEventListener("click", () => {
+        activeGroup = k;
+        updateButtons();
+        renderList();
+      });
+    });
+
+    document.getElementById("view-CAL").addEventListener("click", () => {
+      viewMode = "CAL";
+      updateButtons();
+      renderList();
+    });
+
+    document.getElementById("view-LT").addEventListener("click", () => {
+      viewMode = "LT";
+      updateButtons();
+      renderList();
+    });
 
     fetch("earnings.json?t=" + Date.now())
       .then(r => r.json())
@@ -83,11 +194,12 @@
         allEvents = data.events || [];
         document.getElementById("meta").textContent =
           `ช่วงวันที่: ${data.range} | ตรวจไป ${data.checked ?? "-"} บริษัท | อัปเดตล่าสุด: ${data.updatedAt}`;
-        renderFilters();
+        updateButtons();
         renderList();
       })
       .catch(() => {
         document.getElementById("meta").textContent = "ยังไม่มี earnings.json ให้กดรัน Workflow ใน Actions ก่อน";
+        updateButtons();
       });
   </script>
 </body>
